@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIWS College Canteen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <img src="C:\Users\ashwi\college canteen website\image\logo.png" alt="SIWS College Logo" class="logo">
+            <h1>SIWS College Canteen</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="cart-container">
+                <img src="C:\Users\ashwi\college canteen website\image\cart.png" alt="Cart" class="cart-icon">
+                <div class="cart-items" id="cart-items"></div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="menu">
+        <h2>Menu</h2>
+        <div class="menu-container">
+            <div class="menu-item">
+                <h3>Vada Pav</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\vadapav.png" alt="Vada Pav">
+                <p>Fried potato dumpling in bread.</p>
+                <p>Rs. 15</p>
+                <button onclick="addToCart('Vada Pav')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Manchurian</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\manchurian.png" alt="Manchurian">
+                <p>Spicy and tangy vegetable balls.</p>
+                <p>Rs. 30</p>
+                <button onclick="addToCart('Manchurian')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Pav Bhaji</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\pavbhaji.png" alt="Pav Bhaji">
+                <p>Mixed vegetable curry with bread.</p>
+                <p>Rs. 50</p>
+                <button onclick="addToCart('Pav Bhaji')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Burger</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\burger.png" alt="Burger">
+                <p>Juicy beef burger with fresh toppings.</p>
+                <p>Rs. 35</p>
+                <button onclick="addToCart('Burger')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Chai</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\chai.png" alt="Tea">
+                <p>Refreshing Indian tea.</p>
+                <p>Rs. 15</p>
+                <button onclick="addToCart('Tea')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Coffee</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\cofee.png" alt="Coffee">
+                <p>Aromatic brewed coffee.</p>
+                <p>Rs. 20</p>
+                <button onclick="addToCart('Coffee')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Fried Rice</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\friedrice.png" alt="Fried Rice">
+                <p>Stir-fried rice with vegetables.</p>
+                <p>Rs. 60</p>
+                <button onclick="addToCart('Fried Rice')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Idli Sambar</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\idlisambhar.png" alt="Idli Sambar">
+                <p>Steamed rice cakes with lentil soup.</p>
+                <p>Rs. 35</p>
+                <button onclick="addToCart('Idli Sambar')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Mendu Vada</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\meduvada.png" alt="Mendu Vada">
+                <p>Crispy lentil doughnut.</p>
+                <p>Rs. 35</p>
+                <button onclick="addToCart('Mendu Vada')">Add to Cart</button>
+            </div>
+            <div class="menu-item">
+                <h3>Noodles</h3>
+                <img src="c:\Users\ashwi\college canteen website\image\noodles.png" alt="Noodles">
+                <p>Stir-fried noodles with vegetables.</p>
+                <p>Rs. 60</p>
+                <button onclick="addToCart('Noodles')">Add to Cart</button>                    
+            </div>
+            <div class="menu-item">
+                <h3>Masala Dosa</h3>
+                <img src="C:\Users\ashwi\college canteen website\image\masaladosa.png" alt="Masala Dosa">
+                <p>Crispy crepe with spiced potatoes.</p>
+                <p>Rs. 45</p>
+                <button onclick="addToCart('Masala Dosa')">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="cart">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div class="place-order-container">
+            <img src="C:\Users\ashwi\college canteen website\image\cart.png" alt="Cart" class="cart-icon">
+            <button class="place-order-button" onclick="placeOrder()">Place Order</button>
+        </div>
+    </section>
+    
+    <script src="script.js"></script>
+</body>
+</html>

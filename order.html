@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIWS College Canteen - Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-content">
+            <h1>Place Your Order</h1>
+        </div>
+    </header>
+
+    <section id="order">
+        <h2>Your Order</h2>
+        <ul id="order-items"></ul>
+        <form id="order-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <button type="submit">Submit Order</button>
+        </form>
+    </section>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function displayOrder() {
+            const orderItems = document.getElementById('order-items');
+            orderItems.innerHTML = cart.map(cartItem => `
+                <li>${cartItem.item} (x${cartItem.quantity})</li>
+            `).join('');
+        }
+
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+
+            const response = await fetch('http://localhost:5000/order', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, items: cart }),
+            });
+
+            if (response.ok) {
+                alert('Order placed successfully!');
+                localStorage.removeItem('cart');
+                cart = [];
+                displayOrder();
+                document.getElementById('order-form').reset();
+            } else {
+                alert('Failed to place order.');
+            }
+        });
+
+        window.onload = displayOrder;
+    </script>
+
+    <footer>
+        <p>&copy; 2024 SIWS College Canteen. All rights reserved.</p>
+    </footer>
+</body>
+</html>
